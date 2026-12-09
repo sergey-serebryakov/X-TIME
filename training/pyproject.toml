@@ -33,6 +33,7 @@ setuptools = {version = "<70.0"}
 
 numba = ">=0.67.0"            # to support numpy >= 2.5
 statsmodels = ">=0.14.6,<1"   # to support tsfresh
+stumpy = ">=1.13.0"           # to make it compatible with numba (when CUDA is available)
 
 # When adding/removing/changing optional dependencies:
 #   1. Update README.md file (search for `Extra dependencies`).

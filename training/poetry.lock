@@ -5985,24 +5985,23 @@ test = ["coverage[toml]", "meson", "ninja ; sys_platform != \"emscripten\"", "py
 
 [[package]]
 name = "stumpy"
-version = "1.12.0"
+version = "1.14.1"
 description = "A powerful and scalable library that can be used for a variety of time series data mining tasks"
-optional = true
-python-versions = "*"
+optional = false
+python-versions = ">=3.10"
 groups = ["main"]
-markers = "extra == \"timeseries\" or extra == \"datasets\" or extra == \"all\""
 files = [
-    {file = "stumpy-1.12.0-py3-none-any.whl", hash = "sha256:b404e47d5d12f39a0036d67edfa3190893d17d8988ab3be44915b7f6581eae69"},
-    {file = "stumpy-1.12.0.tar.gz", hash = "sha256:0390d077845f84a9b20893341499cf914e5a373eabf95d18ccf8971bbbc171b6"},
+    {file = "stumpy-1.14.1-py3-none-any.whl", hash = "sha256:1150c95905fdee5f6cb8c77d7136035c2ef4f4aed8d41af73a550a4cf55c7fc5"},
+    {file = "stumpy-1.14.1.tar.gz", hash = "sha256:1cb13696724ddab4b512b16843d37ccf4047aee19e072d1ad83024e1fa6fde96"},
 ]
 
 [package.dependencies]
-numba = ">=0.55.2"
-numpy = ">=1.18"
-scipy = ">=1.5"
+numba = ">=0.61.2"
+numpy = ">=1.24"
+scipy = ">=1.10"
 
 [package.extras]
-ci = ["black (>=22.1.0)", "coverage (>=4.5.3)", "dask (>=1.2.2)", "distributed (>=1.28.1)", "flake8 (>=3.7.7)", "flake8-docstrings (>=1.5.0)", "isort (>=5.11.0)", "pandas (>=0.20.0)", "pytest (>=4.4.1)"]
+ci = ["black (>=22.1.0)", "coverage (>=4.5.3)", "dask (>=1.2.2)", "distributed (>=1.28.1)", "flake8 (>=3.7.7)", "flake8-docstrings (>=1.5.0)", "isort (>=5.11.0)", "lxml", "pandas (>=0.20.0)", "polars (>=1.14.0)", "pytest (>=4.4.1)", "tbb (>=2019.5) ; platform_system == \"Linux\""]
 
 [[package]]
 name = "tabulate"
@@ -6845,4 +6844,4 @@ xgboost = ["xgboost"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12,<3.13"
-content-hash = "fe60735c60f9d23afd6367f4322e12807682e424802d0fda6726db29b449334d"
+content-hash = "8d01552018af848bb0fdc443155b2ea1c957469920e7b5790e54781e461132ee"

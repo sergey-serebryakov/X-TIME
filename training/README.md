@@ -17,18 +17,29 @@ It is assumed that all example commands in this README file run in the `xtime.tr
 contains `pyproject.toml` and this README file).
 
 ## Create Python environment
-This project was tested with several versions of python including `3.9.18`. Some or all of the available features
-have been tested in Windows and Linux (Ubuntu) environments. Some notebook features (such as Pandas GUI) are not going
-to work on headless Linux systems.
+This project has been tested with multiple Python 3.12.x releases across Windows, macOS, and Linux (Ubuntu). Platform compatibility varies by feature, and not all features have been tested on every operating system. Some notebook features, such as Pandas GUI, require a graphical environment and will not work on headless Linux systems.
 
-The project provides the `environment.yml` file to create a `conda` python virtual environment with minimal dependencies 
-needed to install project dependencies (this project uses `poetry` to manage its dependencies). Alternatively, users 
-can use other mechanism to create python environments (e.g., `virtualenv`). With `conda` and `environment.yml`, the 
-process looks like this:
+The project provides the `environment.yml` file to create a `conda` python virtual environment with minimal dependencies needed to install project dependencies (this project uses `poetry` to manage its dependencies). Alternatively, users can use other mechanism to create python environments (e.g., `virtualenv`). With `conda` and `environment.yml`, the  process looks like this:
+
 ```shell
-conda env create --file ./environment.yml
-conda activate xtime-training
+# 1. Create Python virtual environment
+# Option A: use UV
+uv python install 3.12
+uv venv --python 3.12
+source ./.venv/bin/activate
+
+# Option B: use virtualenv
+virtualenv --python=3.12 .venv
+source ./.venv/bin/activate
+
+# 2. Install poetry (select one based on step 1 above)
+uv pip install poetry   # with `uv`
+pip install poetry      # with `virtualenv`
+
+# 3. Install project and its optional dependencies (see sections below for more details)
+poetry install --extras "catboost xgboost lightgbm datasets"
 ```
+
 
 ## Installing dependencies
 The `xtime.training` uses `poetry` to manage its dependencies. They include mandatory and optional dependencies. 
@@ -41,7 +52,12 @@ poetry install --all-extras
 
 # Optionally, install only needed dependencies (select all or only needed dependency groups)
 poetry install --extras "catboost xgboost"
+
+# Include the optional notebook and exploratory data analysis dependencies
+poetry install --with eda --extras "catboost xgboost"
 ```
+
+The EDA group includes older PyQt packages that may require native Qt build tools on macOS.
 
 This project defines the following extra dependencies (this list maybe outdated, please, look at `pyproject.toml` for
 detailed and, possibly, more accurate information):
@@ -108,6 +124,9 @@ As of 2023.03.28, the following models are present (`python -m xtime.main models
 ```
 
 ## CuML random forest models
+
+> These models were supported in previous versions of X-TIME training. It's very likely that they are not supported now (though the source code is part of this repository). We plan to fix this later.
+
 In addition to these models, the `xtime.training` project supports random forest models from NVIDIA's 
 [cuml](https://docs.rapids.ai/api/cuml/stable/) library. Due to dependency issues, this library is not installed by
 default and is not available as an extra dependency (so it can not be installed similar other libraries such as 

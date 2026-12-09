@@ -22,7 +22,7 @@ from typing import Callable
 import nox
 import tomlkit
 
-XTIME_NOX_PYTHON_VERSIONS = ["3.9", "3.10", "3.11", "3.12"]
+XTIME_NOX_PYTHON_VERSIONS = ["3.12"]
 """The list of python versions to run nox sessions with. Can be overridden by setting the environment variable."""
 if "XTIME_NOX_PYTHON_VERSIONS" in os.environ:
     XTIME_NOX_PYTHON_VERSIONS = os.environ["XTIME_NOX_PYTHON_VERSIONS"].split(",")
